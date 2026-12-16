@@ -50,6 +50,7 @@ var terraformPluginFrameworkExternalNameConfigs = map[string]config.ExternalName
 	"anthropic_skill":                   identifierFromAPI(),
 
 	// Organization (Admin API).
+	"anthropic_beta_external_storage":      identifierFromAPI(),
 	"anthropic_beta_spend_limit":           identifierFromAPI(),
 	"anthropic_beta_telemetry_destination": identifierFromAPI(),
 	"anthropic_compliance_settings":        organizationSingleton(),

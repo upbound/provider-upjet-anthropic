@@ -12,7 +12,7 @@ and namespaced (`*.anthropic.m.upbound.io`).
 | API group | Kinds |
 | --- | --- |
 | `managedagents` | `Agent`, `Deployment`, `Environment`, `MemoryStore`, `MemoryStoreMemory`, `Skill`, `Tunnel`, `TunnelCertificate`, `Vault`, `VaultCredential` |
-| `organization` | `ComplianceSettings`, `ExternalKey`, `FederationIssuer`, `FederationRule`, `FederationRuleWorkspace`, `RBACGroup`, `RBACGroupMember`, `ServiceAccount`, `SpendLimit`, `TelemetryDestination`, `Workspace`, `WorkspaceMember`, `WorkspaceServiceAccount` |
+| `organization` | `ComplianceSettings`, `ExternalKey`, `ExternalStorage`, `FederationIssuer`, `FederationRule`, `FederationRuleWorkspace`, `RBACGroup`, `RBACGroupMember`, `ServiceAccount`, `SpendLimit`, `TelemetryDestination`, `Workspace`, `WorkspaceMember`, `WorkspaceServiceAccount` |
 | `claudetag` | `BundleTarget`, `SlackChannel`, `SlackWorkspace` |
 
 A group names a product area, never the maturity of an API, so a kind keeps its
@@ -54,7 +54,7 @@ Which credential a resource needs depends on its API:
 | Resources | Credential |
 | --- | --- |
 | `managedagents`, except tunnels | An API key of the workspace. A key that isn't scoped to a workspace needs `workspaceID` |
-| `Workspace`, `WorkspaceMember`, `ExternalKey`, `ComplianceSettings`, `SpendLimit` with an `organization` or `workspace` scope | An Admin API key |
+| `Workspace`, `WorkspaceMember`, `ExternalKey`, `ExternalStorage`, `ComplianceSettings`, `SpendLimit` with an `organization` or `workspace` scope | An Admin API key |
 | `ServiceAccount`, `WorkspaceServiceAccount`, `FederationIssuer`, `FederationRule`, `FederationRuleWorkspace`, `TelemetryDestination`, `Tunnel`, `TunnelCertificate` | A workload identity federation profile |
 | `RBACGroup`, `RBACGroupMember`, `SpendLimit` with a `user` scope, `claudetag` | An Enterprise Admin API key with the feature's scopes |
 
@@ -88,6 +88,12 @@ be created in the Claude Console, under Workload identity.
   and again whenever the value in the referenced Secret changes. The matching
   `...Version` field in `status.atProvider` is a number derived from a digest
   of the value last sent. A change made outside the provider isn't detected.
+- Creating an `ExternalStorage` also activates it, which is when Anthropic
+  checks the bucket. If that check fails, only the event of the create shows it:
+  the storage stays registered and the managed resource becomes Ready without
+  being activated. `status.atProvider.status` then has `pendingConfiguration`.
+  Fix the bucket, then delete and recreate the managed resource. `Workspace`
+  has no field to attach the storage: do that in the Claude Console.
 - Only the default `anthropic` platform is supported. The Amazon Bedrock
   resources of the Terraform provider aren't generated, because the Terraform
   provider records a resource's platform in Terraform private state, which
