@@ -16,6 +16,8 @@ spec:
     metadata:
       example: "true"
     model:
+      effort:
+        high: {}
       id: claude-opus-5-5
     name: example-agent
     system: |
