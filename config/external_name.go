@@ -24,9 +24,10 @@ var terraformPluginSDKExternalNameConfigs = map[string]config.ExternalName{}
 // which is all of them. A resource must appear in at most one of the two maps.
 //
 // Not generated, on purpose:
-//   - anthropic_beta_skill, anthropic_beta_rbac_group and
-//     anthropic_beta_rbac_group_member are the beta twins of resources that
-//     are generally available. Only the generally available one is generated.
+//   - anthropic_beta_skill, anthropic_beta_rbac_group,
+//     anthropic_beta_rbac_group_member and anthropic_beta_workspace are the
+//     beta twins of resources that are generally available. Only the generally
+//     available one is generated.
 //   - anthropic_beta_bedrock_agent, anthropic_beta_bedrock_memory_store and
 //     anthropic_beta_bedrock_memory need `platform = "bedrock"`. The upstream
 //     provider records the platform of a resource in Terraform private state,

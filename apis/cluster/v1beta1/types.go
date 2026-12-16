@@ -21,8 +21,9 @@ type AnthropicSettings struct {
 	// +kubebuilder:validation:MinLength=1
 	OrganizationID string `json:"organizationID"`
 
-	// WorkspaceID is the wrkspc_... ID of the workspace to manage. The provider
-	// stops if the credentials are for another workspace. Omit it for an
+	// WorkspaceID is the wrkspc_... ID of the workspace to manage. An API key
+	// that isn't scoped to a workspace acts in this workspace. The provider
+	// stops if the credentials are for another workspace. Omit it for any other
 	// organization-level credential, such as an Admin API key.
 	// +optional
 	WorkspaceID *string `json:"workspaceID,omitempty"`

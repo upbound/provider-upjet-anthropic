@@ -53,7 +53,7 @@ Which credential a resource needs depends on its API:
 
 | Resources | Credential |
 | --- | --- |
-| `managedagents`, except tunnels | An API key of the workspace |
+| `managedagents`, except tunnels | An API key of the workspace. A key that isn't scoped to a workspace needs `workspaceID` |
 | `Workspace`, `WorkspaceMember`, `ExternalKey`, `ComplianceSettings`, `SpendLimit` with an `organization` or `workspace` scope | An Admin API key |
 | `ServiceAccount`, `WorkspaceServiceAccount`, `FederationIssuer`, `FederationRule`, `FederationRuleWorkspace`, `TelemetryDestination`, `Tunnel`, `TunnelCertificate` | A workload identity federation profile |
 | `RBACGroup`, `RBACGroupMember`, `SpendLimit` with a `user` scope, `claudetag` | An Enterprise Admin API key with the feature's scopes |
