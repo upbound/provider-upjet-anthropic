@@ -35,8 +35,8 @@ can quickly find the files and configuration involved in common tasks
   `terraformPluginFrameworkExternalNameConfigs` (`config/external_name.go`) and
   `terraformPluginSDKExternalNameConfigs` is empty.
 - **Not generated:** the `anthropic_beta_*` twins of generally available
-  resources (`skill`, `rbac_group`, `rbac_group_member`), and the three
-  `anthropic_beta_bedrock_*` resources. The latter need another `platform`,
+  resources (`skill`, `rbac_group`, `rbac_group_member`, `workspace`), and the
+  three `anthropic_beta_bedrock_*` resources. The latter need another `platform`,
   which upstream records in Terraform private state; upjet doesn't keep private
   state, so every read after the create would be refused. For the same reason
   the ProviderConfig doesn't expose `platform`.
@@ -166,8 +166,9 @@ After editing config, run `make generate`, then curate `examples/`.
 - **Example gotchas**: set `deletionProtection: false` on every kind that has
   the field, or the delete step fails (upstream defaults it to `true`). Single
   nested attributes are objects, not one-element lists, whatever
-  `examples-generated/` shows. `inputSchema` and inline JWKS `keys` are JSON
-  documents in a string.
+  `examples-generated/` shows. A choice is an object with one empty member:
+  `effort: {high: {}}`, not `effort: high`. `inputSchema` and inline JWKS `keys`
+  are JSON documents in a string.
 - **Late initialization**: `config/late_init.go` excludes every argument that
   can hold an object without attributes (`execution_identity.service_account`
   of an agent). upjet's late initializer leaves the parent of such an object in
