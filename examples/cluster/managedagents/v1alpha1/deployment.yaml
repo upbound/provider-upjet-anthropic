@@ -52,7 +52,7 @@ metadata:
     meta.upbound.io/example-id: managedagents/v1alpha1/deployment
   labels:
     testing.upbound.io/example-name: managedagents-v1alpha1-deployment
-  name: example-agent
+  name: example-deployment-agent
 spec:
   forProvider:
     deletionProtection: false
@@ -61,7 +61,7 @@ spec:
       example: "true"
     model:
       id: claude-opus-5-5
-    name: example-agent
+    name: example-deployment-agent
     tools:
       - agentToolset20260401: {}
 ---
@@ -95,10 +95,10 @@ metadata:
     meta.upbound.io/example-id: managedagents/v1alpha1/deployment
   labels:
     testing.upbound.io/example-name: managedagents-v1alpha1-deployment
-  name: example-vault
+  name: example-deployment-vault
 spec:
   forProvider:
     deletionProtection: false
-    displayName: example-vault
+    displayName: example-deployment-vault
     metadata:
       example: "true"
