@@ -13,4 +13,4 @@ spec:
       aws:
         accountId: "111122223333"
         bucketName: acme-safety-retention
-        region: us-east-2
+        region: us-east-1

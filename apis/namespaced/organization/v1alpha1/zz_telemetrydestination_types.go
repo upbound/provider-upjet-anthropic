@@ -36,24 +36,6 @@ type DeliveryHealthInitParameters struct {
 
 type DeliveryHealthObservation struct {
 
-	// (String, Deprecated) A message that describes the most recent failed delivery to the destination, or null if no delivery has failed yet.
-	// A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
-	//
-	// Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection failure`, `invalid address`, `HTTP error (status 503)`, and `redirect (status 301)`. The message is `invalid address` both for a hostname that doesn't exist and for an address that isn't publicly routable. It never contains the endpoint's response body, a header value, a network address, or TLS details.
-	//
-	// `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure.
-	//
-	// See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-errors) to learn the likely cause of each error.
-	LastError *string `json:"lastError,omitempty" tf:"last_error,omitempty"`
-
-	// (String, Deprecated) Time of the failure that last_error describes. Changes together with last_error. Null until a delivery first fails.
-	// Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
-	LastErrorAt *string `json:"lastErrorAt,omitempty" tf:"last_error_at,omitempty"`
-
-	// (String, Deprecated) Time of the most recent successful delivery to the destination, or null if no delivery has succeeded yet.
-	// Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
-	LastSuccessAt *string `json:"lastSuccessAt,omitempty" tf:"last_success_at,omitempty"`
-
 	// (Attributes) The settings for the traces that the destination receives. If you leave it out, every setting takes its default. (see below for nested schema)
 	Traces *TracesObservation `json:"traces,omitempty" tf:"traces,omitempty"`
 }
@@ -233,8 +215,8 @@ type SustainedFailureParameters struct {
 
 type TelemetryDestinationInitParameters struct {
 
-	// beta header, in addition to telemetry-destinations-2026-08-11 (always sent) and the provider's betas. Changing only this list updates the resource in place.
-	// Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`. Changing only this list updates the resource in place.
+	// beta header, in addition to the provider's betas. Changing only this list updates the resource in place.
+	// Values to send in the `anthropic-beta` header, in addition to the provider's `betas`. Changing only this list updates the resource in place.
 	Betas []*string `json:"betas,omitempty" tf:"betas,omitempty"`
 
 	// readable name for the destination. Optional. 1 to 255 characters.
@@ -260,8 +242,8 @@ type TelemetryDestinationInitParameters struct {
 
 type TelemetryDestinationObservation struct {
 
-	// beta header, in addition to telemetry-destinations-2026-08-11 (always sent) and the provider's betas. Changing only this list updates the resource in place.
-	// Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`. Changing only this list updates the resource in place.
+	// beta header, in addition to the provider's betas. Changing only this list updates the resource in place.
+	// Values to send in the `anthropic-beta` header, in addition to the provider's `betas`. Changing only this list updates the resource in place.
 	Betas []*string `json:"betas,omitempty" tf:"betas,omitempty"`
 
 	// (String) Time the destination was created.
@@ -311,8 +293,8 @@ type TelemetryDestinationObservation struct {
 
 type TelemetryDestinationParameters struct {
 
-	// beta header, in addition to telemetry-destinations-2026-08-11 (always sent) and the provider's betas. Changing only this list updates the resource in place.
-	// Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`. Changing only this list updates the resource in place.
+	// beta header, in addition to the provider's betas. Changing only this list updates the resource in place.
+	// Values to send in the `anthropic-beta` header, in addition to the provider's `betas`. Changing only this list updates the resource in place.
 	// +kubebuilder:validation:Optional
 	Betas []*string `json:"betas,omitempty" tf:"betas,omitempty"`
 
@@ -444,7 +426,7 @@ type TracesInitParameters struct {
 
 type TracesObservation struct {
 
-	// (String, Deprecated) A message that describes the most recent failed delivery to the destination, or null if no delivery has failed yet.
+	// (String) A message that describes the most recent failed delivery to the destination, or null if no delivery has failed yet.
 	// A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
 	//
 	// Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection failure`, `invalid address`, `HTTP error (status 503)`, and `redirect (status 301)`. The message is `invalid address` both for a hostname that doesn't exist and for an address that isn't publicly routable. It never contains the endpoint's response body, a header value, a network address, or TLS details.
@@ -454,11 +436,11 @@ type TracesObservation struct {
 	// See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-errors) to learn the likely cause of each error.
 	LastError *string `json:"lastError,omitempty" tf:"last_error,omitempty"`
 
-	// (String, Deprecated) Time of the failure that last_error describes. Changes together with last_error. Null until a delivery first fails.
+	// (String) Time of the failure that last_error describes. Changes together with last_error. Null until a delivery first fails.
 	// Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
 	LastErrorAt *string `json:"lastErrorAt,omitempty" tf:"last_error_at,omitempty"`
 
-	// (String, Deprecated) Time of the most recent successful delivery to the destination, or null if no delivery has succeeded yet.
+	// (String) Time of the most recent successful delivery to the destination, or null if no delivery has succeeded yet.
 	// Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
 	LastSuccessAt *string `json:"lastSuccessAt,omitempty" tf:"last_success_at,omitempty"`
 }
