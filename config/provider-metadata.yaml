@@ -660,7 +660,7 @@ resources:
                     "aws": {
                       "account_id": "111122223333",
                       "bucket_name": "acme-safety-retention",
-                      "region": "us-east-2"
+                      "region": "us-east-1"
                     }
                   }
                 }
@@ -933,7 +933,7 @@ resources:
                 }
         argumentDocs:
             all: (Attributes) (see below for nested schema)
-            betas: (List of String) Values to send in the anthropic-beta header, in addition to telemetry-destinations-2026-08-11 (always sent) and the provider's betas. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run terraform apply -refresh=false.
+            betas: (List of String) Values to send in the anthropic-beta header, in addition to the provider's betas. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run terraform apply -refresh=false.
             caller: (Attributes) (see below for nested schema)
             content_mode: (String) What the exported spans contain. Defaults to metadata_only on create.
             created_at: (String) Time the destination was created.
@@ -949,9 +949,9 @@ resources:
             id: (String) The unique ID of the destination (tdst_...).
             include: (Attributes) (see below for nested schema)
             invalid_address: (Attributes) (see below for nested schema)
-            last_error: (String, Deprecated) A message that describes the most recent failed delivery to the destination, or null if no delivery has failed yet.
-            last_error_at: (String, Deprecated) Time of the failure that last_error describes. Changes together with last_error. Null until a delivery first fails.
-            last_success_at: (String, Deprecated) Time of the most recent successful delivery to the destination, or null if no delivery has succeeded yet.
+            last_error: (String) A message that describes the most recent failed delivery to the destination, or null if no delivery has failed yet.
+            last_error_at: (String) Time of the failure that last_error describes. Changes together with last_error. Null until a delivery first fails.
+            last_success_at: (String) Time of the most recent successful delivery to the destination, or null if no delivery has succeeded yet.
             max_content_bytes: (Number) The most bytes of content that one exported span can contain, from 1 up to the API's maximum. null sets no bound, so only the API's maximum applies.
             reason: (Attributes) Whether a caller or the API disabled the destination and, when the API did, why. Read-only. (see below for nested schema)
             redirect: (Attributes) (see below for nested schema)
@@ -1516,6 +1516,51 @@ resources:
             updated_at: (String) When the skill (its latest version) was last updated.
         importStatements:
             - terraform import anthropic_skill.example_skill '<skill_id>'
+    anthropic_telemetry_destination:
+        subCategory: ""
+        description: 'An OpenTelemetry destination: an OTLP/HTTP endpoint, the request headers sent with every delivery to it, what the exported spans contain, and which workspaces it covers. A destination belongs to an organization. A workspace''s spans go to every enabled destination that covers it. Write-only arguments are never stored in Terraform state or shown in plan output, and setting one needs Terraform 1.11 or later. Terraform cannot see when a write-only value changes, so to send a new value, also change the argument''s _wo_version companion.'
+        name: anthropic_telemetry_destination
+        title: anthropic_telemetry_destination Resource - Anthropic
+        examples:
+            - name: example_telemetry_destination
+              manifest: |-
+                {
+                  "endpoint_url": "https://gateway.example.com",
+                  "workspaces": {
+                    "all": {}
+                  }
+                }
+        argumentDocs:
+            all: (Attributes) (see below for nested schema)
+            caller: (Attributes) (see below for nested schema)
+            content_mode: (String) What the exported spans contain. Defaults to metadata_only on create.
+            created_at: (String) Time the destination was created.
+            delivery_health: (Attributes) The most recent delivery results for this destination. (see below for nested schema)
+            disabled: (Attributes) (see below for nested schema)
+            display_name: (String) Human-readable name for the destination. Optional. 1 to 255 characters.
+            enabled: (Boolean) Whether the destination receives traces. Defaults to true on create. It cannot be null.
+            endpoint_url: (String) The base URL of your collector's OTLP/HTTP endpoint, for example https://gateway.example.com.
+            exclude: (Attributes) (see below for nested schema)
+            header_names: (List of String) Names of the registered request headers. Header values are write-only and are never returned.
+            headers_wo: (Map of String, Sensitive, Write-only) Request headers that the API sends with every delivery, typically your collector's authentication header (for example authorization).
+            headers_wo_version: '(Number) Terraform never stores headers_wo, so it cannot tell when the value changes. Set this to any number and change it whenever headers_wo changes: a change sends the configured headers_wo to the API in place. It is not sent to the API itself.'
+            id: (String) The unique ID of the destination (tdst_...).
+            include: (Attributes) (see below for nested schema)
+            invalid_address: (Attributes) (see below for nested schema)
+            last_error: (String) A message that describes the most recent failed delivery to the destination, or null if no delivery has failed yet.
+            last_error_at: (String) Time of the failure that last_error describes. Changes together with last_error. Null until a delivery first fails.
+            last_success_at: (String) Time of the most recent successful delivery to the destination, or null if no delivery has succeeded yet.
+            max_content_bytes: (Number) The most bytes of content that one exported span can contain, from 1 up to the API's maximum. null sets no bound, so only the API's maximum applies.
+            reason: (Attributes) Whether a caller or the API disabled the destination and, when the API did, why. Read-only. (see below for nested schema)
+            redirect: (Attributes) (see below for nested schema)
+            state: (Attributes) Whether the destination receives deliveries.
+            sustained_failure: (Attributes) (see below for nested schema)
+            traces: (Attributes) The settings for the traces that the destination receives. If you leave it out, every setting takes its default. (see below for nested schema)
+            updated_at: (String) Time of the last change to the destination's configuration or state. Changes to delivery_health don't change it.
+            workspace_ids: (Set of String) The IDs of the workspaces on the destination's list (wrkspc_...), at most 100. Without IDs, include covers no workspace and exclude covers all of them. The order of the IDs does not count. An archived workspace can't be added. One already on the list can stay, but a replacement fails until you remove it from the configuration.
+            workspaces: (Attributes) Which of the organization's workspaces the destination covers.
+        importStatements:
+            - terraform import anthropic_telemetry_destination.example_telemetry_destination '<destination_id>'
     anthropic_workspace:
         subCategory: ""
         name: anthropic_workspace

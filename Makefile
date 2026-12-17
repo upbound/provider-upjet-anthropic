@@ -15,11 +15,11 @@ TERRAFORM_VERSION_VALID := $(shell [ "$(TERRAFORM_VERSION)" = "`printf "$(TERRAF
 # and whose source is linked into the provider binary (see provider-source).
 export TERRAFORM_PROVIDER_SOURCE ?= anthropics/anthropic
 export TERRAFORM_PROVIDER_REPO ?= https://github.com/anthropics/terraform-provider-anthropic
-export TERRAFORM_PROVIDER_VERSION ?= 0.2.0
+export TERRAFORM_PROVIDER_VERSION ?= 0.3.0
 # Commit the v$(TERRAFORM_PROVIDER_VERSION) tag points at. provider-source
 # refuses a checkout whose HEAD differs, so a moved tag cannot change the code
 # linked into the binary. Update it together with TERRAFORM_PROVIDER_VERSION.
-export TERRAFORM_PROVIDER_SHA ?= d75314d9190a6b702d41878badffb9905cfd1575
+export TERRAFORM_PROVIDER_SHA ?= b1d48c6343d1224efe8725cd350a14c9c25b4de5
 export TERRAFORM_DOCS_PATH ?= docs/resources
 export PROVIDER_NAME
 
