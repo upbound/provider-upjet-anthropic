@@ -8,7 +8,7 @@ require (
 	dario.cat/mergo v1.0.2
 	github.com/alecthomas/kingpin/v2 v2.4.0
 	github.com/anthropics/terraform-provider-anthropic v0.2.0
-	github.com/crossplane/crossplane-runtime/v2 v2.5.0
+	github.com/crossplane/crossplane-runtime/v2 v2.5.1
 	github.com/crossplane/crossplane-tools v0.0.0-20260719180100-659f1dc036c5
 	github.com/crossplane/crossplane/apis/v2 v2.5.0
 	github.com/crossplane/upjet/v2 v2.5.1-0.20261215150106-760f17e7ad31
